@@ -1,0 +1,8 @@
+measure,value
+AUC (test),0.77
+Gini (test),0.539
+KS (test),0.41
+"AUC (5-fold, training)",0.778
+AUC using only 'late in September',0.693
+Brier score (lower is better),0.138
+Brier score if everyone gets the average,0.172
