@@ -6,6 +6,14 @@
 
 An analysis of 30,000 credit card clients using **SQL (DuckDB), Python and scikit-learn**. It covers portfolio KPIs, movement between stages of lateness, early warning signs and an explainable risk model.
 
+## Why a bank would care
+
+Collections teams have limited time. Knowing who is likely to default, and how early that shows, decides whether a client gets a helpful call or a debt letter.
+
+The hardest part was a trap in the data: lateness is recorded differently in the final month. Left unnoticed, it looks like a sudden jump in risk. The model also had to stay simple enough to explain, without using sex, age, education or marital status.
+
+**Skills shown:** SQL window functions, Python, scikit-learn, credit risk measures (AUC, Gini, KS), fairness checks
+
 ## Key findings
 
 1. **The second missed month is the tipping point.** 33.9% of clients one month late defaulted the next month, rising to 69.1% at two months.
