@@ -2,34 +2,26 @@
 
 [![Tests](https://github.com/ReshmaAnila/credit-card-risk-analytics/actions/workflows/tests.yml/badge.svg)](https://github.com/ReshmaAnila/credit-card-risk-analytics/actions/workflows/tests.yml)
 
-**Which credit card clients are about to default, and how early can a bank tell?**
+An analysis of 30,000 credit card clients, looking at who defaults and how early you can see it coming. It uses SQL (DuckDB) for the main figures and scikit-learn for a simple risk model.
 
-An analysis of 30,000 credit card clients using **SQL (DuckDB), Python and scikit-learn**. It covers portfolio KPIs, movement between stages of lateness, early warning signs and an explainable risk model.
+A bank can't call everyone, so it helps to know who to contact first. The model is a plain logistic regression because a bank would need to explain its decisions, and it leaves out sex, age, education and marital status.
 
-## Why a bank would care
+## What the data shows
 
-Collections teams have limited time. Knowing who is likely to default, and how early that shows, decides whether a client gets a helpful call or a debt letter.
-
-The hardest part was a trap in the data: lateness is recorded differently in the final month. Left unnoticed, it looks like a sudden jump in risk. The model also had to stay simple enough to explain, without using sex, age, education or marital status.
-
-**Skills shown:** SQL window functions, Python, scikit-learn, credit risk measures (AUC, Gini, KS), fairness checks
-
-## Key findings
-
-1. **The second missed month is the tipping point.** 33.9% of clients one month late defaulted the next month, rising to 69.1% at two months.
-2. **Nearly half of defaults come from clients who aren't late.** They look safe (13.8% default), but they are 77% of the portfolio and account for 48.3% of all defaults.
-3. **Past behaviour exposes some of them.** Among clients who weren't late in September, those late at least twice since April defaulted at 34.1%, against 11.7% for those never late.
-4. **Reviewing the riskiest 20% would catch about half of defaults.** The model's top two risk groups contained 49.4% of defaults among clients it had not seen.
+1. The second missed month is the tipping point. 33.9% of clients one month late defaulted the next month, rising to 69.1% at two months.
+2. Nearly half of defaults come from clients who aren't late. They look safe (13.8% default), but they are 77% of the portfolio and account for 48.3% of all defaults.
+3. Past behaviour exposes some of them. Among clients who weren't late in September, those late at least twice since April defaulted at 34.1%, against 11.7% for those never late.
+4. Reviewing the riskiest 20% would catch about half of defaults. The model's top two risk groups contained 49.4% of defaults among clients it had not seen.
 
 ![Bar chart: next-month default rate is 13.8% for clients not late, 33.9% at one month, 69.1% at two months and 71.9% at three or more](charts/lateness.png)
 
 ![Bar chart: predicted and actual default rates are close in all ten risk groups, falling from about 70% to about 6%](charts/risk_groups.png)
 
-## Recommendations
+## What a bank could do with this
 
-- **Contact clients at one month late**, before the jump in risk at two months.
-- **Add a history flag** for clients who are up to date now but have been late twice or more in the last five months.
-- **Use the risk groups to decide who to contact first**, not to decline people automatically.
+- Contact clients at one month late, before the jump in risk at two months.
+- Add a history flag for clients who are up to date now but have been late twice or more in the last five months.
+- Use the risk groups to decide who to contact first, not to decline people automatically.
 
 ## The model
 
@@ -40,15 +32,15 @@ The hardest part was a trap in the data: lateness is recorded differently in the
 | KS | 0.410 |
 | AUC using only "late in September" | 0.693 |
 
-- **Logistic regression**, because a bank must be able to explain its decisions.
-- **Sex, age, education and marital status are left out on purpose.** I then checked the results by sex: women were predicted 21.6% and defaulted at 21.0%, and men were predicted 22.5% and defaulted at 23.9%. The model slightly underestimates risk for men.
+- Logistic regression, because a bank must be able to explain its decisions.
+- Sex, age, education and marital status are left out on purpose. I then checked the results by sex: women were predicted 21.6% and defaulted at 21.0%, and men were predicted 22.5% and defaulted at 23.9%. The model slightly underestimates risk for men.
 
 ## Problems in the data
 
-- **Lateness is coded differently in September.** "One month late" appears 34 times from April to August, then 3,688 times in September ([query](sql/00_status_codes.sql)). I left September out of the month-to-month movement rates, because the change would look like a sudden rise in lateness.
-- **A second public copy of this data is corrupted.** Every "-1" had been removed as text, so a balance of -109 became 9, and the labels for sex were swapped. Two copies were compared field by field before choosing one.
-- **590 clients have a negative balance** in September because the bank owes them money. I count these as zero exposure.
-- **Repayment codes 0 and -2 are not explained** by the source. I treat them only as "not late".
+- Lateness is coded differently in September. "One month late" appears 34 times from April to August, then 3,688 times in September ([query](sql/00_status_codes.sql)). I left September out of the month-to-month movement rates, because the change would look like a sudden rise in lateness.
+- A second public copy of this data is corrupted. Every "-1" had been removed as text, so a balance of -109 became 9, and the labels for sex were swapped. Two copies were compared field by field before choosing one.
+- 590 clients have a negative balance in September because the bank owes them money. I count these as zero exposure.
+- Repayment codes 0 and -2 are not explained by the source. I treat them only as "not late".
 
 ## Run it yourself
 
