@@ -35,10 +35,10 @@ An analysis of 30,000 credit card clients using **SQL (DuckDB), Python and sciki
 - **Logistic regression**, because a bank must be able to explain its decisions.
 - **Sex, age, education and marital status are left out on purpose.** I then checked the results by sex: women were predicted 21.6% and defaulted at 21.0%, and men were predicted 22.5% and defaulted at 23.9%. The model slightly underestimates risk for men.
 
-## Data quality problems I found
+## Problems in the data
 
 - **Lateness is coded differently in September.** "One month late" appears 34 times from April to August, then 3,688 times in September ([query](sql/00_status_codes.sql)). I left September out of the month-to-month movement rates, because the change would look like a sudden rise in lateness.
-- **A second public copy of this data is corrupted.** Every "-1" had been removed as text, so a balance of -109 became 9, and the labels for sex were swapped. I compared two copies field by field before choosing one.
+- **A second public copy of this data is corrupted.** Every "-1" had been removed as text, so a balance of -109 became 9, and the labels for sex were swapped. Two copies were compared field by field before choosing one.
 - **590 clients have a negative balance** in September because the bank owes them money. I count these as zero exposure.
 - **Repayment codes 0 and -2 are not explained** by the source. I treat them only as "not late".
 
