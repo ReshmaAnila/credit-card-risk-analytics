@@ -42,13 +42,19 @@ def cap(df):
     return df
 
 
-def evaluate(con):
+def score_test_clients(con):
+    """Train on 70% of clients and score the other 30%, which the model has not seen."""
     df = cap(con.execute(FEATURES).df())
     train, test = train_test_split(df, test_size=0.3, random_state=42, stratify=df["defaulted"])
     model = make_model()
     cv = cross_val_score(model, train[LATE + AMOUNTS], train["defaulted"], cv=5, scoring="roc_auc")
     model.fit(train[LATE + AMOUNTS], train["defaulted"])
     test = test.assign(risk=model.predict_proba(test[LATE + AMOUNTS])[:, 1])
+    return train, test, cv
+
+
+def evaluate(con):
+    train, test, cv = score_test_clients(con)
 
     auc = roc_auc_score(test["defaulted"], test["risk"])
     fpr, tpr, _ = roc_curve(test["defaulted"], test["risk"])

@@ -35,6 +35,16 @@ A bank can't call everyone, so it helps to know who to contact first. The model 
 - Logistic regression, because a bank must be able to explain its decisions.
 - Sex, age, education and marital status are left out on purpose. I then checked the results by sex: women were predicted 21.6% and defaulted at 21.0%, and men were predicted 22.5% and defaulted at 23.9%. The model slightly underestimates risk for men.
 
+## Choosing who to contact
+
+A risk score only helps if someone decides where to draw the line. The [Excel workbook](excel/credit_risk_workbook.xlsx) does that. You enter what a contact costs, how often it prevents a default and how much would be lost, and it works out the risk level above which contacting someone pays for itself.
+
+With the example costs, that level is 26.5%. It means contacting about a quarter of clients and reaching 57% of the defaults. The costs are made up, so the method matters more than the number.
+
+![Contact planner sheet: with the example costs, net saving is highest when the riskiest 25% of clients are contacted](charts/contact_planner.png)
+
+The workbook also has a summary, a client lookup and a sheet that checks 17 Excel figures against the SQL results.
+
 ## Problems in the data
 
 - Lateness is coded differently in September. "One month late" appears 34 times from April to August, then 3,688 times in September ([query](sql/00_status_codes.sql)). I left September out of the month-to-month movement rates, because the change would look like a sudden rise in lateness.
@@ -48,6 +58,7 @@ A bank can't call everyone, so it helps to know who to contact first. The model 
 pip install -r requirements.txt
 python src/run.py     # run the queries and the model
 python src/charts.py  # draw the charts
+python src/export_excel.py  # build the Excel workbook
 ```
 
 To run the tests: `pip install pytest`, then `pytest`.
